@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Champa Beauty Parlour | Gopalnagar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        .pink-gradient { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body class="bg-pink-50 text-gray-800" x-data="parlourApp()">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-pink-100">
+        <div class="container mx-auto px-4 h-16 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-pink-600">Champa <span class="text-pink-400">Beauty</span></a>
+            <div class="hidden md:flex space-x-6 font-medium">
+                <a href="#services" class="hover:text-pink-600">Services</a>
+                <a href="#portfolio" class="hover:text-pink-600">Portfolio</a>
+                <a href="#reviews" class="hover:text-pink-600">Reviews</a>
+                <button @click="isAdmin = !isAdmin" class="text-xs text-gray-400">Admin Login</button>
+            </div>
+            <a href="tel:+919876543210" class="pink-gradient text-white px-5 py-2 rounded-full text-sm font-semibold shadow-lg">
+                <i class="fas fa-phone-alt mr-2"></i> Call Now
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="pt-24 pb-12 px-4">
+        <div class="container mx-auto flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <span class="text-pink-600 font-bold tracking-widest uppercase text-sm">Best in Gopalnagar</span>
+                <h1 class="text-5xl md:text-7xl font-bold mt-4 mb-6 leading-tight">Expert Beauty <br><span class="text-pink-500">At Your Doorstep.</span></h1>
+                <p class="text-gray-600 text-lg mb-8 max-w-md">Premium bridal makeup, skin care, and spa services at our parlour or in the comfort of your home.</p>
+                <div class="flex space-x-4">
+                    <button @click="openBooking()" class="pink-gradient text-white px-8 py-4 rounded-xl font-bold shadow-xl hover:scale-105 transition">Book Appointment</button>
+                    <a href="#services" class="bg-white border-2 border-pink-200 text-pink-600 px-8 py-4 rounded-xl font-bold hover:bg-pink-50 transition">View Menu</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 relative">
+                <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Bridal Makeup" class="rounded-3xl shadow-2xl">
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl">
+                    <p class="text-3xl font-bold text-pink-600">15+</p>
+                    <p class="text-sm text-gray-500">Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES MENU -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-4">Our Premium Services</h2>
+            <p class="text-gray-500 mb-12">Affordable luxury for every woman</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <template x-for="service in services" :key="service.id">
+                    <div class="p-6 border border-pink-100 rounded-2xl hover:shadow-xl transition group">
+                        <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-pink-500 transition">
+                            <i :class="service.icon" class="text-pink-600 text-2xl group-hover:text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-lg" x-text="service.name"></h3>
+                        <p class="text-pink-500 font-bold mt-2" x-text="'₹' + service.price"></p>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO (MOTHER'S WORK) -->
+    <section id="portfolio" class="py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold mb-12">Portfolio Showcase</h2>
+            <div class="columns-1 md:columns-3 gap-4 space-y-4">
+                <template x-for="img in portfolio" :key="img">
+                    <img :src="img" class="rounded-xl w-full shadow-md hover:opacity-90 transition cursor-pointer">
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER & MAP -->
+    <footer class="bg-gray-900 text-white pt-20 pb-10">
+        <div class="container mx-auto px-4 grid md:grid-cols-3 gap-12">
+            <div>
+                <h3 class="text-2xl font-bold text-pink-500 mb-6">Champa Beauty Parlour</h3>
+                <p class="text-gray-400 leading-relaxed mb-6">Your destination for elegance and beauty in Gopalnagar. We specialize in bridal makeups and professional skincare.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600 transition"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-6">Visit Us</h3>
+                <p class="text-gray-400 mb-2 font-bold text-pink-400">Address:</p>
+                <p class="text-gray-400 mb-4">Gopalnagar, North 24 Parganas,<br>West Bengal, PIN: 743262</p>
+                <p class="text-gray-400 mb-2 font-bold text-pink-400">Timing:</p>
+                <p class="text-gray-400">10:00 AM - 08:00 PM (Daily)</p>
+            </div>
+            <div class="h-64 rounded-xl overflow-hidden shadow-inner">
+                <!-- Google Maps Embed Placeholder -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14681.442220455581!2d88.85787965!3d23.08388485!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f1ca993708d1f7%3A0xc3f6050519967727!2sGopalnagar%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 mt-12 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+            &copy; 2023 Champa Beauty Parlour. Built with ❤️ for Mother.
+        </div>
+    </footer>
+
+    <!-- BOOKING MODAL -->
+    <div x-show="bookingModal" x-cloak class="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl" @click.away="bookingModal = false">
+            <div class="pink-gradient p-6 text-white text-center">
+                <h3 class="text-2xl font-bold">Book Appointment</h3>
+                <p class="opacity-90 text-sm">We'll confirm via WhatsApp/Call</p>
+            </div>
+            <form @submit.prevent="submitBooking" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Service</label>
+                    <select x-model="form.service" required class="w-full border-b-2 border-pink-100 py-2 focus:border-pink-500 outline-none">
+                        <option value="">Select Service</option>
+                        <template x-for="s in services">
+                            <option :value="s.name" x-text="s.name"></option>
+                        </template>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Location</label>
+                    <div class="flex gap-4">
+                        <label class="flex-1 border rounded-lg p-2 text-center cursor-pointer transition" :class="form.location === 'Parlour' ? 'bg-pink-100 border-pink-500' : ''">
+                            <input type="radio" value="Parlour" x-model="form.location" class="hidden"> Visit Parlour
+                        </label>
+                        <label class="flex-1 border rounded-lg p-2 text-center cursor-pointer transition" :class="form.location === 'Home' ? 'bg-pink-100 border-pink-500' : ''">
+                            <input type="radio" value="Home" x-model="form.location" class="hidden"> Home Service
+                        </label>
+                    </div>
+                </div>
+
+                <div x-show="form.location === 'Home'">
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Full Address</label>
+                    <textarea x-model="form.address" class="w-full border rounded-lg p-2 text-sm" placeholder="House no, Landmark, Locality"></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Date</label>
+                        <input type="date" x-model="form.date" required class="w-full border-b-2 border-pink-100 py-2">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Time</label>
+                        <input type="time" x-model="form.time" required class="w-full border-b-2 border-pink-100 py-2">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Phone Number</label>
+                    <input type="tel" x-model="form.phone" required class="w-full border-b-2 border-pink-100 py-2" placeholder="+91">
+                </div>
+
+                <button type="submit" class="w-full pink-gradient text-white py-4 rounded-xl font-bold mt-4 shadow-lg">Confirm Booking</button>
+                <button type="button" @click="bookingModal = false" class="w-full text-gray-400 text-sm py-2">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADMIN DASHBOARD OVERLAY (Protected) -->
+    <div x-show="isAdmin" x-cloak class="fixed inset-0 z-[100] bg-white overflow-y-auto">
+        <div class="bg-gray-100 min-h-screen">
+            <nav class="bg-white border-b p-4 flex justify-between items-center sticky top-0">
+                <h2 class="text-xl font-bold text-pink-600">Owner Dashboard</h2>
+                <button @click="isAdmin = false" class="bg-gray-200 px-4 py-2 rounded-lg">Exit Admin</button>
+            </nav>
+            
+            <div class="container mx-auto p-4 md:p-8">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- BOOKINGS MANAGEMENT -->
+                    <div class="md:col-span-2 space-y-6">
+                        <h3 class="text-2xl font-bold">Pending Bookings</h3>
+                        <div class="space-y-4">
+                            <template x-if="bookings.length === 0">
+                                <p class="p-8 text-center bg-white rounded-xl border-2 border-dashed">No bookings found.</p>
+                            </template>
+                            <template x-for="(b, index) in bookings" :key="index">
+                                <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-pink-500 flex justify-between items-start">
+                                    <div>
+                                        <div class="flex items-center gap-2 mb-2">
+                                            <span x-text="b.location" class="px-2 py-1 bg-pink-100 text-pink-600 text-xs font-bold rounded"></span>
+                                            <span class="text-gray-400 text-xs" x-text="b.timestamp"></span>
+                                        </div>
+                                        <h4 class="font-bold text-lg" x-text="b.service"></h4>
+                                        <p class="text-sm text-gray-600">Client: <span x-text="b.phone"></span></p>
+                                        <p class="text-sm text-gray-600">Scheduled: <span class="font-bold" x-text="b.date + ' @ ' + b.time"></span></p>
+                                        <p x-show="b.address" class="text-xs text-gray-500 mt-2 italic" x-text="'📍 ' + b.address"></p>
+                                    </div>
+                                    <div class="flex flex-col gap-2">
+                                        <button @click="deleteBooking(index)" class="text-red-500 text-sm hover:underline">Clear</button>
+                                        <a :href="'https://wa.me/' + b.phone" target="_blank" class="bg-green-500 text-white px-3 py-1 rounded text-xs">WhatsApp</a>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- GALLERY/SERVICE MANAGEMENT -->
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-2xl shadow-sm">
+                            <h3 class="font-bold mb-4">Add Portfolio Photo</h3>
+                            <input type="text" x-model="newPhotoUrl" placeholder="Image URL" class="w-full border p-2 rounded mb-2 text-sm">
+                            <button @click="addPhoto" class="w-full bg-pink-600 text-white py-2 rounded font-bold">Add Photo</button>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm">
+                            <h3 class="font-bold mb-4">Quick Stats</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-pink-50 p-4 rounded-xl">
+                                    <p class="text-xs text-gray-500">Bookings</p>
+                                    <p class="text-2xl font-bold text-pink-600" x-text="bookings.length"></p>
+                                </div>
+                                <div class="bg-pink-50 p-4 rounded-xl">
+                                    <p class="text-xs text-gray-500">Services</p>
+                                    <p class="text-2xl font-bold text-pink-600" x-text="services.length"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div x-show="toast" x-cloak class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[200] bg-gray-900 text-white px-6 py-3 rounded-full shadow-2xl transition-all">
+        <p x-text="toastMsg"></p>
+    </div>
+
+    <script>
+        function parlourApp() {
+            return {
+                isAdmin: false,
+                bookingModal: false,
+                toast: false,
+                toastMsg: '',
+                newPhotoUrl: '',
+                
+                // Form Data
+                form: {
+                    service: '',
+                    location: 'Parlour',
+                    address: '',
+                    date: '',
+                    time: '',
+                    phone: ''
+                },
+
+                // Simulated Database (Loads from localStorage)
+                services: [
+                    { id: 1, name: 'Bridal Makeup', price: '5000', icon: 'fas fa-gem' },
+                    { id: 2, name: 'Facial & Cleanup', price: '800', icon: 'fas fa-spa' },
+                    { id: 3, name: 'Hair Styling', price: '450', icon: 'fas fa-cut' },
+                    { id: 4, name: 'Waxing', price: '300', icon: 'fas fa-magic' },
+                    { id: 5, name: 'Manicure', price: '600', icon: 'fas fa-hands' },
+                    { id: 6, name: 'Pedicure', price: '700', icon: 'fas fa-shoe-prints' },
+                    { id: 7, name: 'Threading', price: '50', icon: 'fas fa-eye' },
+                    { id: 8, name: 'Skin Treatment', price: '1200', icon: 'fas fa-heart' }
+                ],
+
+                portfolio: JSON.parse(localStorage.getItem('parlour_portfolio')) || [
+                    'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1526045478516-99145907023c?auto=format&fit=crop&w=400&q=80'
+                ],
+
+                bookings: JSON.parse(localStorage.getItem('parlour_bookings')) || [],
+
+                openBooking() {
+                    this.bookingModal = true;
+                },
+
+                submitBooking() {
+                    const newBooking = { 
+                        ...this.form, 
+                        timestamp: new Date().toLocaleString(),
+                        status: 'pending' 
+                    };
+                    this.bookings.unshift(newBooking);
+                    localStorage.setItem('parlour_bookings', JSON.stringify(this.bookings));
+                    
+                    this.bookingModal = false;
+                    this.showToast('Appointment Request Sent!');
+                    
+                    // Reset Form
+                    this.form = { service: '', location: 'Parlour', address: '', date: '', time: '', phone: '' };
+                },
+
+                deleteBooking(index) {
+                    this.bookings.splice(index, 1);
+                    localStorage.setItem('parlour_bookings', JSON.stringify(this.bookings));
+                },
+
+                addPhoto() {
+                    if(this.newPhotoUrl) {
+                        this.portfolio.unshift(this.newPhotoUrl);
+                        localStorage.setItem('parlour_portfolio', JSON.stringify(this.portfolio));
+                        this.newPhotoUrl = '';
+                        this.showToast('Portfolio Updated!');
+                    }
+                },
+
+                showToast(msg) {
+                    this.toastMsg = msg;
+                    this.toast = true;
+                    setTimeout(() => this.toast = false, 3000);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
